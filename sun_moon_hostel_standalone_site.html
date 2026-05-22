@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sun & Moon Hostel Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shrikhand&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fafaf9;
+      color: #1c1917;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6, #60a5fa);
+      color: white;
+      padding: 32px 20px;
+    }
+    .container { max-width: 1050px; margin: auto; }
+    .top { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+    .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+    .logo-box {
+      width: 80px; height: 80px; border-radius: 24px;
+      background: rgba(255,255,255,0.25);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,.15);
+    }
+    .logo-box div { text-align: center; line-height: .85; font-size: 34px; font-weight: 900; }
+    .wordmark { font-family:'Shrikhand', cursive; font-size: 42px; line-height: 1; letter-spacing: .02em; }
+    .wordmark .sun { color: #93c5fd; text-shadow: 0 2px 8px rgba(255,255,255,.15); }
+    .wordmark .moon { color: #1e3a8a; }
+    .hostel { color: #111827; font-weight: 800; font-size: 25px; }
+    h1 { font-size: 56px; margin: 8px 0 8px; }
+    .tag { text-transform: uppercase; letter-spacing: .22em; font-size: 13px; color: #fef9c3; }
+    .address { font-weight: 600; color: #fffbeb; }
+    .hero-text { max-width: 720px; font-size: 18px; line-height: 1.6; }
+    .lang { display: flex; gap: 6px; background: rgba(255,255,255,.25); padding: 5px; border-radius: 999px; }
+    .lang button {
+      border: 0; border-radius: 999px; padding: 7px 11px;
+      font-weight: 800; cursor: pointer; background: transparent; color: white;
+    }
+    .lang button.active { background: white; color: #713f12; }
+    .buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+    .btn {
+      display: inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding: 14px 20px; border-radius: 18px;
+      font-weight: 800; text-decoration: none;
+      min-height: 48px;
+    }
+    .btn.white { background: white; color: #1e3a8a; }
+    .btn.outline { background: white; color: #1e3a8a; border: none; }
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(250,250,249,.96); border-bottom: 1px solid #e7e5e4;
+      padding: 12px 20px;
+    }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; max-width: 1050px; margin: auto; }
+    .tabs button {
+      border: 0; border-radius: 999px; padding: 10px 16px;
+      background: white; box-shadow: 0 1px 4px rgba(0,0,0,.08);
+      font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .tabs button.active { background: #1e3a8a; color: white; }
+    main { padding: 32px 20px; }
+    h2 { font-size: 28px; margin: 0 0 18px; }
+    .grid { display: grid; gap: 16px; }
+    .grid.two { grid-template-columns: repeat(2, 1fr); }
+    .grid.three { grid-template-columns: repeat(3, 1fr); }
+    .card {
+      background: white; border-radius: 22px; padding: 20px;
+      box-shadow: 0 1px 8px rgba(0,0,0,.07);
+    }
+    .card-row { display: flex; gap: 16px; align-items: flex-start; }
+    .icon {
+      width: 46px; height: 46px; border-radius: 16px;
+      background: #dbeafe; color: #1e3a8a;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 22px;
+    }
+    h3 { margin: 0 0 8px; }
+    p { margin: 0; line-height: 1.5; }
+    .muted { color: #57534e; font-size: 14px; }
+    .badge {
+      display: inline-block; background: #dbeafe; color: #1e3a8a;
+      border-radius: 999px; padding: 5px 10px; font-weight: 800; font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .space-between { display: flex; justify-content: space-between; gap: 12px; }
+    .qr { width: 100px; height: 100px; border-radius: 16px; background: white; border: 1px solid #e7e5e4; padding: 4px; }
+    .event-card { display: flex; align-items: center; gap: 16px; }
+    .event-text { flex: 1; }
+    .section { display: none; }
+    .section.active { display: block; }
+    footer { border-top: 1px solid #e7e5e4; text-align: center; padding: 24px; color: #78716c; font-size: 14px; }
+    @media (max-width: 800px) {
+      header { padding: 24px 16px; }
+      .top { flex-direction: column; }
+      .brand { align-items: center; gap: 12px; }
+      .logo-box { width: 64px; height: 64px; border-radius: 20px; }
+      .logo-box div { font-size: 28px; }
+      h1 { font-size: 34px; line-height: 1.05; }
+      .wordmark { font-size: 30px; }
+      .hostel { font-size: 21px; }
+      .hero-text { font-size: 16px; }
+      .lang { width: 100%; justify-content: space-between; }
+      .lang button { flex: 1; }
+      .buttons { flex-direction: column; width: 100%; }
+      .btn { width: 100%; }
+      nav { padding: 10px 12px; }
+      main { padding: 24px 14px; }
+      .grid.two, .grid.three { grid-template-columns: 1fr; }
+      .card { padding: 16px; border-radius: 20px; }
+      .card-row { gap: 12px; }
+      .icon { width: 42px; height: 42px; border-radius: 14px; font-size: 20px; }
+      .event-card { align-items: flex-start; flex-direction: column; }
+      .event-card .icon { display:none; }
+      .event-text { width: 100%; }
+      .qr { width: 120px; height: 120px; }
+      .event-card > div:last-child { width: 100%; display:flex; flex-direction:column; align-items:center; }
+      .space-between { flex-direction: column; gap: 6px; }
+      [style*="grid-column:2"] { grid-column: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="top">
+        <div>
+          <div class="brand">
+            <div class="logo-box"><div><span style="color:#1e3a8a">☾</span><br><span style="color:#713f12">☀</span></div></div>
+            <div>
+              <div class="wordmark"><span class="sun">Sun</span> <span style="color:#111827">&</span> <span class="moon">Moon</span></div>
+              <div class="hostel">Hostel</div>
+            </div>
+          </div>
+          <div class="tag" data-i18n="heroTag">Digital Guest Guide</div>
+          <h1>Sun & Moon Hostel</h1>
+          <p class="address" data-i18n="address">Carrer de Ferran, 17 · Gothic Quarter · Barcelona</p>
+        </div>
+        <div class="lang">
+          <button class="active" onclick="setLang('en', this)">EN</button>
+          <button onclick="setLang('fr', this)">FR</button>
+          <button onclick="setLang('ca', this)">CAT</button>
+          <button onclick="setLang('de', this)">DE</button>
+        </div>
+      </div>
+      <p class="hero-text" data-i18n="heroText">Welcome to Sun & Moon Hostel, in the heart of Barcelona’s Gothic Quarter. Find useful information, local tips, free weekly activities and QR codes to book your spot.</p>
+      <div class="buttons">
+        <a class="btn white" href="https://www.whatsapp.com/channel/0029VaDUD4YGU3BOzcm7DF1N" target="_blank" rel="noopener noreferrer" data-i18n="contact">Contact reception</a>
+        <a class="btn outline" href="https://www.google.com/maps/search/?api=1&query=Carrer+de+Ferran+17+Ciutat+Vella+08002+Barcelona" target="_blank" rel="noopener noreferrer" data-i18n="map">View on map</a>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="tabs">
+      <button class="active" onclick="showSection('info', this)" data-i18n="tabInfo">Useful info</button>
+      <button onclick="showSection('events', this)" data-i18n="tabEvents">Events</button>
+      <button onclick="showSection('routes', this)" data-i18n="tabRoutes">Routes</button>
+      <button onclick="showSection('local', this)" data-i18n="tabLocal">Local tips</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section id="info" class="section active">
+      <h2 data-i18n="infoTitle">Useful information</h2>
+      <div class="grid two" id="infoGrid"></div>
+    </section>
+
+    <section id="local" class="section">
+      <h2 data-i18n="localTitle">Local tips near Sun & Moon Hostel</h2>
+      <div class="grid two" id="localGrid"></div>
+    </section>
+
+    <section id="routes" class="section">
+      <h2 data-i18n="routesTitle">Self-guided routes from the hostel</h2>
+      <div class="grid three" id="routesGrid"></div>
+    </section>
+
+    <section id="events" class="section">
+      <div style="background:linear-gradient(135deg,#facc15,#eab308);padding:24px;border-radius:28px;color:#1c1917;margin-bottom:24px;box-shadow:0 8px 24px rgba(0,0,0,.12)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px">Every night at the hostel</div>
+            <h2 style="margin:0 0 10px;font-size:34px">Daily events & social activities 🎉</h2>
+            <p style="margin:0;font-size:16px;line-height:1.6;max-width:720px">
+              Every evening there is an activity or social event at Sun & Moon Hostel. To stay updated about tonight’s event, check the Instagram stories on <b>@sunmoonhostel</b>.
+            </p>
+          </div>
+          <a href="https://www.instagram.com/sunmoonhostel/" target="_blank" rel="noopener noreferrer" style="background:white;color:#1e3a8a;padding:16px 22px;border-radius:18px;font-weight:800;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.12);display:inline-flex;align-items:center;justify-content:center;min-height:48px">
+            View Instagram Stories
+          </a>
+        </div>
+      </div>
+      <h2 data-i18n="eventsTitle">Free weekly activities</h2>
+      <div class="grid two" id="eventsGrid"></div>
+    </section>
+  </main>
+
+  <footer data-i18n="footer">Need help? Come down to reception or contact us on WhatsApp.</footer>
+
+  <script>
+    const qr = url => `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(url)}`;
+
+    const translations = {
+      en: {
+        heroTag: "Digital Guest Guide",
+        address: "Carrer de Ferran, 17 · Gothic Quarter · Barcelona",
+        heroText: "Welcome to Sun & Moon Hostel, in the heart of Barcelona’s Gothic Quarter. Find useful information, local tips, free weekly activities and QR codes to book your spot.",
+        contact: "Contact reception",
+        map: "View on map",
+        tabInfo: "Useful info", tabLocal: "Local tips", tabRoutes: "Routes", tabEvents: "Events",
+        infoTitle: "Useful information", localTitle: "Local tips near Sun & Moon Hostel", routesTitle: "Self-guided routes from the hostel", eventsTitle: "Free weekly activities",
+        freeBooking: "Free activity · Booking required", duration: "Duration", qrText: "Scan to book", footer: "Need help? Come down to reception or contact us on WhatsApp.",
+        info: [
+          ["⏰", "Check-in / Check-out", "<b>Check-in:</b> from 2 PM<br><b>Check-out:</b> before 10 AM"],
+          ["📍", "Location", "Sun & Moon Hostel is located at Carrer de Ferran, 17, very close to La Rambla, Plaça Reial and the Gothic Quarter."],
+          ["📶", "Wi‑Fi", "Network: New Free Sun and Moon — No password."],
+          ["☕", "Breakfast", "Breakfast is available from 8 AM to 10 AM. Please book it in advance at reception."],
+          ["🛏️", "House rules", "Please respect the bed and locker assigned to you, as well as the other residents. If you want to talk, laugh or have fun, you are always welcome to come down to the lobby without disturbing others."],
+          ["💰", "Extra services & prices", "<b>Luggage storage:</b> €3.50<br><b>Bike storage:</b> €5<br><b>Washing machine:</b> €5<br><b>Dryer:</b> €5<br><b>Laundry detergent:</b> €2<br><b>Blanket:</b> €5<br><b>Towel:</b> €4<br><b>Parking:</b> €28 / 24h (please inform reception in advance)", "bottom-right"]
+        ],
+        local: [
+          ["🍽️", "Tapas", "La Plata", "6 min walk", "Classic old-school tapas bar near the Gothic Quarter."],
+          ["🍓", "Market", "La Boqueria Market", "5 min walk", "Perfect for quick food, fresh juice and discovering Barcelona’s food culture."],
+          ["🍸", "Square", "Plaça Reial", "1 min walk", "Great area for bars, terraces and nightlife just around the corner from the hostel."],
+          ["⛪", "Culture", "Barcelona Cathedral", "6 min walk", "One of the most important landmarks in the Gothic Quarter."],
+          ["🌊", "Beach", "Barceloneta Beach", "25 min walk", "The most famous beach in Barcelona for relaxing, volleyball and sunsets."],
+          ["🎨", "Museum", "Picasso Museum", "15 min walk", "Discover Picasso’s early works in one of Barcelona’s most visited museums."],
+          ["🌴", "Park", "Parc de la Ciutadella", "18 min walk", "Perfect for picnics, walks and relaxing after sightseeing."],
+          ["🏰", "Viewpoint", "Bunkers del Carmel", "35 min by transport", "Amazing panoramic sunset view over Barcelona."],
+          ["🛍️", "Shopping", "Passeig de Gràcia", "20 min by metro", "Luxury shopping street with Gaudí architecture."],
+          ["🎶", "Music", "Palau de la Música Catalana", "12 min walk", "Beautiful modernist concert hall and UNESCO site."],
+          ["⚽", "Football", "Camp Nou Experience", "30 min by metro", "Visit the legendary FC Barcelona stadium."],
+          ["🌅", "Sunset", "Montjuïc", "25 min by transport", "One of the best sunset spots in Barcelona."],
+          ["☕", "Coffee", "Satan’s Coffee Corner", "8 min walk", "Trendy coffee place loved by locals and travellers."],
+          ["🍹", "Cocktails", "Paradiso", "15 min walk", "Award-winning hidden cocktail bar."],
+          ["🧱", "Architecture", "Sagrada Família", "25 min by metro", "Gaudí’s most famous masterpiece and symbol of Barcelona."],
+          ["🚠", "Experience", "Montjuïc Cable Car", "30 min by transport", "Cable car with incredible city and sea views."],
+          ["🎭", "Culture", "Gran Teatre del Liceu", "5 min walk", "Historic opera house located on La Rambla."],
+          ["📚", "Hidden Spot", "Els Quatre Gats", "10 min walk", "Historic café once frequented by Picasso."],
+          ["🍕", "Cheap Eats", "Parking Pizza", "15 min walk", "Popular affordable pizza place with modern atmosphere."],
+          ["🕍", "History", "MUHBA Roman Ruins", "7 min walk", "Explore underground Roman ruins beneath Barcelona." ]
+        ],
+        routes: [
+          ["Gothic Quarter essentials", "1h30", "Start from the hostel, explore Plaça Reial, the Cathedral, small medieval streets and hidden squares."],
+          ["La Rambla to the sea", "2h", "Walk from La Rambla to Mirador de Colón, Port Vell and Barceloneta for sea views."],
+          ["Cheap food route", "2h", "A simple route around affordable tapas, markets and casual local spots near the hostel."],
+          ["Gaudí architecture route", "3h", "Visit Casa Batlló, Passeig de Gràcia and finish at Sagrada Família."],
+          ["Best sunset route", "2h30", "Go through Montjuïc gardens and viewpoints for sunset over the city."],
+          ["Hidden Gothic streets", "1h45", "Discover secret alleys, small plazas and hidden cafés in the Gothic Quarter."],
+          ["Barcelona beach day", "4h", "Walk through Port Vell to Barceloneta and relax by the sea."],
+          ["Art & museums route", "3h", "Explore MACBA, Picasso Museum and Palau de la Música."],
+          ["Nightlife route", "5h", "Start at Plaça Reial, continue to El Born bars and finish by the beach clubs."],
+          ["Local food experience", "2h30", "Discover tapas, markets, coffee shops and hidden local restaurants." ]
+        ],
+        events: [
+          ["Party Tour", "Every day", "10 PM – 2 AM", "Meet people from the hostel and discover Barcelona nightlife.", "https://tourmeout.com/activity/party-tour-barcelona/"],
+          ["Tapas Tour", "Thursday & Saturday", "6:30 PM – 8:30 PM", "Discover local tapas spots with other travellers.", "https://tourmeout.com/activity/gothic-quarter-tapas-tour/"],
+          ["Gaudí Free Walking Tour", "Tuesday, Thursday & Saturday", "10:40 AM – 1:10 PM", "Explore Gaudí’s Barcelona with a guided walking tour.", "https://tourmeout.com/activity/gaudi-free-walking-tour/"],
+          ["Gothic Free Walking Tour", "Monday, Wednesday, Friday & Sunday", "10:40 AM – 12:40 PM", "Discover the history and hidden corners of the Gothic Quarter.", "https://tourmeout.com/activity/gothic-free-walking-tour/"]
+        ]
+      },
+      fr: {
+        heroTag: "Guide digital client", address: "Carrer de Ferran, 17 · Quartier gothique · Barcelone",
+        heroText: "Bienvenue au Sun & Moon Hostel, au cœur du quartier gothique de Barcelone. Retrouvez les infos utiles, bons plans, activités gratuites hebdomadaires et QR codes pour réserver.",
+        contact: "Contacter la réception", map: "Voir sur la carte",
+        tabInfo: "Infos pratiques", tabLocal: "Bons plans", tabRoutes: "Itinéraires", tabEvents: "Événements",
+        infoTitle: "Infos pratiques", localTitle: "Bons plans près du Sun & Moon Hostel", routesTitle: "Itinéraires depuis l’hostel", eventsTitle: "Activités gratuites de la semaine",
+        freeBooking: "Activité gratuite · Réservation obligatoire", duration: "Durée", qrText: "Scanner pour réserver", footer: "Besoin d’aide ? Passez à la réception ou contactez-nous sur WhatsApp.",
+        info: [["⏰","Check-in / Check-out","<b>Check-in :</b> à partir de 14h<br><b>Check-out :</b> avant 10h"],["📍","Localisation","Le Sun & Moon Hostel est situé Carrer de Ferran, 17, tout près de La Rambla, de la Plaça Reial et du quartier gothique."],["📶","Wi‑Fi","Réseau : New Free Sun and Moon — Pas de mot de passe."],["☕","Petit-déjeuner","Le petit-déjeuner est disponible de 8h à 10h. Il faut le réserver à l’avance auprès de la réception."],["🛏️","Règles de vie","Merci de respecter le lit et le casier qui vous ont été attribués, ainsi que les autres résidents. Si vous souhaitez discuter, rire ou vous amuser, vous pouvez toujours descendre dans le lobby afin de ne pas déranger les autres."],["💰","Services & tarifs","<b>Bagagerie :</b> 3,50€<br><b>Vélo :</b> 5€<br><b>Machine à laver :</b> 5€<br><b>Sèche-linge :</b> 5€<br><b>Lessive :</b> 2€<br><b>Couverture :</b> 5€<br><b>Serviette :</b> 4€<br><b>Parking :</b> 28€ / 24h (prévenir la réception à l’avance)","bottom-right"]],
+        local: [["🍽️","Tapas","La Plata","6 min à pied","Bar à tapas traditionnel proche du quartier gothique."],["🍓","Marché","Marché de la Boqueria","5 min à pied","Parfait pour manger rapidement, boire un jus frais et découvrir la culture culinaire de Barcelone."],["🍸","Place","Plaça Reial","1 min à pied","Zone idéale pour les bars, terrasses et sorties, juste à côté de l’hostel."],["⛪","Culture","Cathédrale de Barcelone","6 min à pied","Un des monuments essentiels du quartier gothique."],["🌊","Plage","Barceloneta","25 min à pied","Parfaite pour se détendre au bord de la mer après une journée de visite."],["🎨","Art","MACBA","20 min à pied","Musée d’art contemporain très populaire auprès des jeunes voyageurs."],["🌴","Parc","Parc de la Ciutadella","18 min à pied","Grand parc idéal pour pique-niquer ou se promener."],["🏰","Vue","Bunkers del Carmel","35 min en transport","Un des meilleurs points de vue sur Barcelone."],["🛍️","Shopping","Passeig de Gràcia","20 min en métro","Grande avenue connue pour ses boutiques et l’architecture de Gaudí."],["🎶","Musique","Palau de la Música Catalana","12 min à pied","Salle de concert emblématique au style moderniste."],["⚽","Sport","Camp Nou Experience","30 min en métro","Visite du célèbre stade du FC Barcelone."],["🌅","Sunset","Montjuïc","25 min en transport","Super endroit pour admirer le coucher de soleil sur Barcelone."],["☕","Café","Satan’s Coffee Corner","8 min à pied","Café très apprécié dans le quartier gothique."],["🍹","Cocktails","Paradiso","15 min à pied","Speakeasy réputé parmi les meilleurs bars à cocktails d’Europe."]],
+        routes: [["Essentiels du quartier gothique","1h30","Depuis l’hostel : Plaça Reial, cathédrale, petites rues médiévales et places cachées."],["De La Rambla à la mer","2h","Marchez de La Rambla jusqu’au Mirador de Colón, Port Vell et Barceloneta."],["Route food petit budget","2h","Un itinéraire simple autour des tapas, marchés et adresses abordables près de l’hostel."]],
+        events: [["Party Tour","Tous les jours","22h – 2h","Rencontrez d’autres voyageurs et découvrez la vie nocturne de Barcelone.","https://tourmeout.com/activity/party-tour-barcelona/"],["Tapas Tour","Jeudi & samedi","18h30 – 20h30","Découvrez des adresses de tapas locales avec d’autres voyageurs.","https://tourmeout.com/activity/gothic-quarter-tapas-tour/"],["Gaudí Free Walking Tour","Mardi, jeudi & samedi","10h40 – 13h10","Explorez le Barcelone de Gaudí avec une visite guidée à pied.","https://tourmeout.com/activity/gaudi-free-walking-tour/"],["Gothic Free Walking Tour","Lundi, mercredi, vendredi & dimanche","10h40 – 12h40","Découvrez l’histoire et les coins cachés du quartier gothique.","https://tourmeout.com/activity/gothic-free-walking-tour/"]]
+      },
+      ca: {}, de: {}
+    };
+
+    translations.ca = {
+        heroTag: "Guia digital per a hostes",
+        address: "Carrer de Ferran, 17 · Barri Gòtic · Barcelona",
+        heroText: "Benvingut/da al Sun & Moon Hostel, al cor del Barri Gòtic de Barcelona. Troba informació útil, recomanacions locals, activitats gratuïtes setmanals i codis QR per reservar.",
+        contact: "Contactar recepció",
+        map: "Veure al mapa",
+        tabInfo: "Informació útil", tabLocal: "Recomanacions", tabRoutes: "Rutes", tabEvents: "Esdeveniments",
+        infoTitle: "Informació útil", localTitle: "Recomanacions a prop del Sun & Moon Hostel", routesTitle: "Rutes des de l’hostel", eventsTitle: "Activitats gratuïtes de la setmana",
+        freeBooking: "Activitat gratuïta · Cal reserva", duration: "Durada", qrText: "Escaneja per reservar", footer: "Necessites ajuda? Baixa a recepció o contacta’ns per WhatsApp.",
+        info: [["⏰","Check-in / Check-out","<b>Check-in:</b> a partir de les 14:00<br><b>Check-out:</b> abans de les 10:00"],["📍","Ubicació","El Sun & Moon Hostel és al Carrer de Ferran, 17, molt a prop de la Rambla, la Plaça Reial i el Barri Gòtic."],["📶","Wi‑Fi","Xarxa: New Free Sun and Moon — Sense contrasenya."],["☕","Esmorzar","L’esmorzar està disponible de 8:00 a 10:00. Cal reservar-lo amb antelació a recepció."],["🛏️","Normes de convivència","Si us plau, respecta el llit i l’armariet que t’han estat assignats, així com els altres residents. Si vols parlar, riure o passar-ho bé, sempre pots baixar al vestíbul per no molestar els altres."],["💰","Serveis & preus","<b>Consigna:</b> 3,50€<br><b>Bicicleta:</b> 5€<br><b>Rentadora:</b> 5€<br><b>Assecadora:</b> 5€<br><b>Detergent:</b> 2€<br><b>Manta:</b> 5€<br><b>Tovallola:</b> 4€<br><b>Aparcament:</b> 28€ / 24h (avisar recepció amb antelació)","bottom-right"]],
+        local: [["🍽️","Tapes","La Plata","6 min a peu","Bar de tapes tradicional a prop del Barri Gòtic."],["🍓","Mercat","Mercat de la Boqueria","5 min a peu","Perfecte per menjar ràpid, prendre un suc fresc i descobrir la cultura gastronòmica de Barcelona."],["🍸","Plaça","Plaça Reial","1 min a peu","Zona ideal per bars, terrasses i ambient nocturn, just al costat de l’hostel."],["⛪","Cultura","Catedral de Barcelona","6 min a peu","Un dels monuments essencials del Barri Gòtic."]],
+        routes: [["Essencials del Barri Gòtic","1h30","Des de l’hostel: Plaça Reial, catedral, carrers medievals i places amagades."],["De la Rambla al mar","2h","Camina des de la Rambla fins al Mirador de Colom, Port Vell i la Barceloneta."],["Ruta de menjar econòmic","2h","Una ruta senzilla per tapes, mercats i llocs assequibles a prop de l’hostel."]],
+        events: [["Party Tour","Cada dia","22:00 – 02:00","Coneix altres viatgers i descobreix la vida nocturna de Barcelona.","https://tourmeout.com/activity/party-tour-barcelona/"],["Tapas Tour","Dijous & dissabte","18:30 – 20:30","Descobreix llocs locals de tapes amb altres viatgers.","https://tourmeout.com/activity/gothic-quarter-tapas-tour/"],["Gaudí Free Walking Tour","Dimarts, dijous & dissabte","10:40 – 13:10","Explora la Barcelona de Gaudí amb una visita guiada a peu.","https://tourmeout.com/activity/gaudi-free-walking-tour/"],["Gothic Free Walking Tour","Dilluns, dimecres, divendres & diumenge","10:40 – 12:40","Descobreix la història i els racons amagats del Barri Gòtic.","https://tourmeout.com/activity/gothic-free-walking-tour/"]]
+      };
+    translations.de = {
+        heroTag: "Digitaler Gästeführer",
+        address: "Carrer de Ferran, 17 · Ciutat Vella · 08002 Barcelona",
+        heroText: "Willkommen im Sun & Moon Hostel, im Herzen des Gotischen Viertels von Barcelona. Hier findest du nützliche Informationen, lokale Tipps, kostenlose wöchentliche Aktivitäten und QR-Codes zur Buchung.",
+        contact: "Rezeption kontaktieren",
+        map: "Auf Karte anzeigen",
+        tabInfo: "Praktische Infos", tabLocal: "Lokale Tipps", tabRoutes: "Routen", tabEvents: "Events",
+        infoTitle: "Praktische Informationen", localTitle: "Lokale Tipps in der Nähe des Sun & Moon Hostel", routesTitle: "Routen ab dem Hostel", eventsTitle: "Kostenlose wöchentliche Aktivitäten",
+        freeBooking: "Kostenlose Aktivität · Reservierung erforderlich", duration: "Dauer", qrText: "Scannen zum Buchen", footer: "Brauchst du Hilfe? Komm zur Rezeption oder kontaktiere uns über WhatsApp.",
+        info: [["⏰","Check-in / Check-out","<b>Check-in:</b> ab 14:00 Uhr<br><b>Check-out:</b> vor 10:00 Uhr"],["📍","Lage","Das Sun & Moon Hostel befindet sich in der Carrer de Ferran 17, ganz in der Nähe von La Rambla, Plaça Reial und dem Gotischen Viertel."],["📶","Wi-Fi","Netzwerk: New Free Sun and Moon — Kein Passwort."],["☕","Frühstück","Frühstück gibt es von 8:00 bis 10:00 Uhr. Bitte im Voraus an der Rezeption reservieren."],["🛏️","Hausregeln","Bitte respektiere das dir zugewiesene Bett und Schließfach sowie die anderen Gäste. Wenn du dich unterhalten, lachen oder Spaß haben möchtest, kannst du jederzeit in die Lobby gehen, ohne andere zu stören."],["💰","Services & Preise","<b>Gepäckaufbewahrung:</b> 3,50€<br><b>Fahrrad:</b> 5€<br><b>Waschmaschine:</b> 5€<br><b>Trockner:</b> 5€<br><b>Waschmittel:</b> 2€<br><b>Decke:</b> 5€<br><b>Handtuch:</b> 4€<br><b>Parkplatz:</b> 28€ / 24h (bitte vorher an der Rezeption Bescheid geben)","bottom-right"]],
+        local: [["🍽️","Tapas","La Plata","6 Min. zu Fuß","Traditionelle Tapas-Bar in der Nähe des Gotischen Viertels."],["🍓","Markt","La Boqueria Markt","5 Min. zu Fuß","Perfekt für schnelles Essen, frische Säfte und die kulinarische Kultur Barcelonas."],["🍸","Platz","Plaça Reial","1 Min. zu Fuß","Ideal für Bars, Terrassen und Nachtleben direkt neben dem Hostel."],["⛪","Kultur","Kathedrale von Barcelona","6 Min. zu Fuß","Eines der wichtigsten Monumente des Gotischen Viertels."],["🌊","Strand","Barceloneta","25 Min. zu Fuß","Perfekt, um sich am Meer nach einem Sightseeing-Tag zu entspannen."],["🎨","Kunst","MACBA","20 Min. zu Fuß","Museum für zeitgenössische Kunst, besonders beliebt bei jungen Reisenden."],["🌴","Park","Parc de la Ciutadella","18 Min. zu Fuß","Großer Park, ideal für ein Picknick oder einen Spaziergang."],["🏰","Aussicht","Bunkers del Carmel","35 Min. mit Verkehrsmitteln","Einer der besten Aussichtspunkte über Barcelona."],["🛍️","Shopping","Passeig de Gràcia","20 Min. mit der Metro","Bekannte Einkaufsstraße mit Boutiquen und Gaudí-Architektur."],["🎶","Musik","Palau de la Música Catalana","12 Min. zu Fuß","Berühmter Konzertsaal im modernistischen Stil."],["⚽","Sport","Camp Nou Experience","30 Min. mit der Metro","Besichtigung des berühmten Stadions des FC Barcelona."],["🌅","Sonnenuntergang","Montjuïc","25 Min. mit Verkehrsmitteln","Toller Ort, um den Sonnenuntergang über Barcelona zu sehen."],["☕","Café","Satan’s Coffee Corner","8 Min. zu Fuß","Beliebtes Café im Gotischen Viertel."],["🍹","Cocktails","Paradiso","15 Min. zu Fuß","Bekannte Speakeasy-Bar, eine der besten Cocktailbars Europas."]],
+        routes: [["Highlights des Gotischen Viertels","1h30","Vom Hostel aus: Plaça Reial, Kathedrale, mittelalterliche Gassen und versteckte Plätze."],["Von La Rambla zum Meer","2h","Gehe von La Rambla zum Mirador de Colón, Port Vell und Barceloneta."],["Günstige Food-Route","2h","Eine einfache Route zu Tapas, Märkten und günstigen Adressen in der Nähe des Hostels."],["Gaudí-Architektur-Route","3h","Besuche Casa Batlló, Passeig de Gràcia und beende die Route an der Sagrada Família."],["Beste Sonnenuntergangsroute","2h30","Gehe durch die Gärten und Aussichtspunkte von Montjuïc für den Sonnenuntergang."],["Versteckte Gassen im Gotischen Viertel","1h45","Entdecke geheime Gassen, kleine Plätze und versteckte Cafés im Gotischen Viertel."],["Barcelona Strandtag","4h","Spaziere durch Port Vell bis Barceloneta und entspanne am Meer."],["Kunst- & Museumsroute","3h","Entdecke MACBA, Picasso Museum und Palau de la Música."],["Nightlife-Route","5h","Starte an der Plaça Reial, gehe weiter zu Bars in El Born und beende den Abend bei den Beach Clubs."],["Lokale Food Experience","2h30","Entdecke Tapas, Märkte, Cafés und versteckte lokale Restaurants."]],
+        events: [["Party Tour","Jeden Tag","22:00 – 02:00","Lerne andere Reisende kennen und entdecke Barcelonas Nachtleben.","https://tourmeout.com/activity/party-tour-barcelona/"],["Tapas Tour","Donnerstag & Samstag","18:30 – 20:30","Entdecke lokale Tapas-Spots mit anderen Reisenden.","https://tourmeout.com/activity/gothic-quarter-tapas-tour/"],["Gaudí Free Walking Tour","Dienstag, Donnerstag & Samstag","10:40 – 13:10","Entdecke Gaudís Barcelona bei einer geführten Tour zu Fuß.","https://tourmeout.com/activity/gaudi-free-walking-tour/"],["Gothic Free Walking Tour","Montag, Mittwoch, Freitag & Sonntag","10:40 – 12:40","Entdecke die Geschichte und versteckten Ecken des Gotischen Viertels.","https://tourmeout.com/activity/gothic-free-walking-tour/"]]
+      };
+
+    let current = translations.en;
+
+    function render() {
+      document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = current[el.dataset.i18n]);
+      infoGrid.innerHTML = current.info.map(i => {
+        const specialClass = i[3] === 'bottom-right' ? 'style="grid-column:2;align-self:end;"' : '';
+        return `<div class="card card-row" ${specialClass}><div class="icon">${i[0]}</div><div><h3>${i[1]}</h3><p class="muted">${i[2]}</p></div></div>`;
+      }).join('');
+      localGrid.innerHTML = current.local.map(i => `<div class="card"><div class="card-row"><div class="icon">${i[0]}</div><div style="flex:1"><div class="space-between"><span class="badge">${i[1]}</span><span class="muted">${i[3]}</span></div><h3>${i[2]}</h3><p class="muted">${i[4]}</p></div></div></div>`).join('');
+      routesGrid.innerHTML = current.routes.map(i => `<div class="card"><div class="icon">🚶</div><br><h3>${i[0]}</h3><p class="muted"><b>${current.duration}:</b> ${i[1]}</p><p class="muted" style="margin-top:10px">${i[2]}</p></div>`).join('');
+      eventsGrid.innerHTML = current.events.map(i => `<div class="card event-card"><div class="icon">📅</div><div class="event-text"><span class="badge">${current.freeBooking}</span><h3>${i[0]}</h3><p class="muted"><b>${i[1]}</b> · ${i[2]}</p><p class="muted">${i[3]}</p></div><div><img class="qr" src="${qr(i[4])}"><p class="muted" style="font-size:11px;text-align:center">${current.qrText}</p></div></div>`).join('');
+    }
+
+    function setLang(lang, btn) {
+      current = translations[lang] || translations.en;
+      document.querySelectorAll('.lang button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }
+
+    function showSection(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    render();
+  </script>
+</body>
+</html>
